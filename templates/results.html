@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Route Results - Running Router</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Running Router</h1>
+            <p class="subtitle">Your route is ready!</p>
+        </header>
+
+        <main>
+            <div class="route-summary">
+                <h2>Route Summary</h2>
+                <div id="summaryDetails"></div>
+            </div>
+
+            <div class="route-map">
+                <h3>Route Map</h3>
+                <div id="mapContainer" class="map-placeholder">
+                    <p>Interactive map will be displayed here</p>
+                    <small>(OpenStreetMap integration coming soon)</small>
+                </div>
+            </div>
+
+            <div class="route-waypoints">
+                <h3>Waypoints</h3>
+                <div id="waypointsList"></div>
+            </div>
+
+            <div class="form-actions">
+                <a href="/" class="btn btn-primary">Plan Another Route</a>
+            </div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenStreetMaps & Open Source Routing (Integration in progress)</p>
+        </footer>
+    </div>
+</body>
+</html>

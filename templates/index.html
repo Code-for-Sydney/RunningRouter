@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Running Router - Plan Your Route</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Running Router</h1>
+            <p class="subtitle">Plan your perfect running route</p>
+        </header>
+
+        <main>
+            <form id="routeForm" class="route-form">
+                <div class="form-group">
+                    <label for="routeType">Route Type</label>
+                    <select id="routeType" name="route_type" required>
+                        <option value="">-- Select Route Type --</option>
+                        <option value="circular">Circular (Loop)</option>
+                        <option value="out_and_back">Out & Back</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="distance">Distance (km)</label>
+                    <input
+                        type="number"
+                        id="distance"
+                        name="distance"
+                        min="0.1"
+                        step="0.1"
+                        placeholder="e.g., 5.0"
+                        required
+                    >
+                </div>
+
+                <div id="circularInputs" class="location-inputs" style="display: none;">
+                    <div class="form-group">
+                        <label for="startLocation">Start/End Location</label>
+                        <div class="autocomplete-wrapper">
+                            <input
+                                type="text"
+                                id="startLocation"
+                                name="start_location"
+                                placeholder="Enter a location (e.g., Central Park, New York)"
+                                autocomplete="off"
+                                class="autocomplete-input"
+                            >
+                            <div id="startLocationDropdown" class="autocomplete-dropdown"></div>
+                        </div>
+                        <input type="hidden" id="startLat" name="start_lat">
+                        <input type="hidden" id="startLon" name="start_lon">
+                        <small class="help-text">This will be your starting and ending point</small>
+                    </div>
+                </div>
+
+                <div id="outAndBackInputs" class="location-inputs" style="display: none;">
+                    <div class="form-group">
+                        <label for="startLocationOAB">Start Location</label>
+                        <div class="autocomplete-wrapper">
+                            <input
+                                type="text"
+                                id="startLocationOAB"
+                                name="start_location"
+                                placeholder="Enter starting location"
+                                autocomplete="off"
+                                class="autocomplete-input"
+                            >
+                            <div id="startLocationOABDropdown" class="autocomplete-dropdown"></div>
+                        </div>
+                        <input type="hidden" id="startLatOAB" name="start_lat">
+                        <input type="hidden" id="startLonOAB" name="start_lon">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="endLocation">End Location</label>
+                        <div class="autocomplete-wrapper">
+                            <input
+                                type="text"
+                                id="endLocation"
+                                name="end_location"
+                                placeholder="Enter destination location"
+                                autocomplete="off"
+                                class="autocomplete-input"
+                            >
+                            <div id="endLocationDropdown" class="autocomplete-dropdown"></div>
+                        </div>
+                        <input type="hidden" id="endLat" name="end_lat">
+                        <input type="hidden" id="endLon" name="end_lon">
+                        <small class="help-text">You'll run to this point and back</small>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary">Plan My Route</button>
+                    <button type="reset" class="btn btn-secondary">Clear</button>
+                </div>
+            </form>
+
+            <div id="loadingIndicator" class="loading" style="display: none;">
+                <div class="spinner"></div>
+                <p>Planning your route...</p>
+            </div>
+
+            <div id="resultContainer" style="display: none;">
+                <h2>Your Route</h2>
+                <div id="routeDetails" class="route-details"></div>
+                <div id="mapPlaceholder" class="map-placeholder">
+                    <p>Map visualization will be displayed here</p>
+                    <small>(OpenStreetMap integration coming soon)</small>
+                </div>
+            </div>
+
+            <div id="errorContainer" class="error-message" style="display: none;"></div>
+        </main>
+
+        <footer>
+            <p>Powered by OpenStreetMaps & Open Source Routing (Integration in progress)</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
